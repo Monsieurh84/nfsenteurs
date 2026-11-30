@@ -31,7 +31,7 @@ const famName = f => { if(!f) return f; const k=Object.keys(FAM).find(k=>k.toLow
 P.forEach(p=>{ p.fam=(p.fam||[]).map(famName); });
 
 const ING = window.NF_ING || null;
-const famImg = (f,w) => ING && ING.fam[f] ? ING.byKey(ING.fam[f],w) : "";
+const famImg = (f,w) => !ING ? "" : (ING.wpFam && ING.wpFam(f,w)) || (ING.fam[f] ? ING.byKey(ING.fam[f],w) : "");
 const noteImg = (n,w) => ING ? ING.url(n,w) : "";
 const slugify = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const euro = n => (Math.round(n*100)/100).toLocaleString("fr-FR",{minimumFractionDigits: n%1?2:0, maximumFractionDigits:2})+" €";
