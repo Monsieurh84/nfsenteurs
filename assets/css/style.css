@@ -680,3 +680,5 @@ html.intro-on body{overflow:hidden}
 .duo a.gift .gc{background:none!important}
 .duo a.gift .eyebrow.light{color:var(--gold)}
 .duo a.gift .giftcard{width:min(400px,72%)}
+.duo a.gift .gc{bottom:30%}
+.duo a.gift .giftcard{width:min(380px,66%)}
