@@ -212,6 +212,19 @@ body.has-hero .hdr{margin-bottom:-100px}
 .card .pastille i{width:7px;height:7px}
 
 
+
+/* ---------- Header : logo à gauche, menu centré, outils à droite ---------- */
+.hdr-in{grid-template-columns:auto 1fr auto}
+.hdr .logo{order:-1;justify-content:flex-start}
+.hdr-in > div:first-of-type{justify-content:center}
+.hdr .logo img{height:76px}
+.hdr.scrolled .logo img{height:56px}
+@media (max-width:980px){
+  .hdr .logo{order:0;justify-content:center}
+  .hdr-in > div:first-of-type{justify-content:flex-start}
+  .hdr .logo img{height:52px}
+}
+
 /* ---------- Vignettes produit (style retenu) : tuile beige arrondie ---------- */
 .card .media{border-radius:22px}
 .card .frame{background:#f6f1ea;border:0;border-radius:22px}
