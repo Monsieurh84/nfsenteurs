@@ -7,15 +7,15 @@
 <meta name="description" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 <link rel="icon" href="https://nfsenteurs.com/wp-content/uploads/2021/12/LOGO-NF-SENTEURS-PDF-SANS-FOND-.pdf-1.png">
 </head>
 <body>
 <main id="main"></main>
 
-<script src="data/products.js?v=5"></script>
-<script src="data/ingredients.js?v=5"></script>
-<script src="assets/js/app.js?v=5"></script>
+<script src="data/products.js?v=6"></script>
+<script src="data/ingredients.js?v=6"></script>
+<script src="assets/js/app.js?v=6"></script>
 <script>
 (function(){
   const {P,FAM,card,pastille,euro,esc,brandOf,slugify,I,store,cart}=NF;
@@ -26,8 +26,8 @@
   const split=s=>(s||"").split(/,\s*/).map(x=>x.trim()).filter(Boolean);
   const words=s=>(s||"").split(/(?=[A-ZÀÂÉÈÊÎÔÛÇ])/).map(x=>x.trim()).filter(Boolean);
   const tiers=[
-    {rn:"I",  t:"Notes de tête",  w:"À l’ouverture du flacon", n:split(p.top)},
-    {rn:"II", t:"Notes de cœur",  w:"L’âme du parfum, une heure après", n:split(p.heart)},
+    {rn:"I",  t:"Notes de tête",  w:"À l’ouverture", n:split(p.top)},
+    {rn:"II", t:"Notes de cœur",  w:"L’âme du parfum", n:split(p.heart)},
     {rn:"III",t:"Notes de fond",  w:"La signature qui persiste", n:split(p.base)}
   ];
   const hasPyr=tiers.some(t=>t.n.length);
