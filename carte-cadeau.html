@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carte cadeau — NF Senteurs</title>
+<meta name="description" content="Offrez la carte cadeau NF Senteurs, de 100 à 500 €, à utiliser sur toute la sélection de parfums de niche.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="https://nfsenteurs.com/wp-content/uploads/2021/12/LOGO-NF-SENTEURS-PDF-SANS-FOND-.pdf-1.png">
+</head>
+<body>
+<main id="main">
+  <div class="wrap" style="padding-top:28px"><nav class="crumbs"><a href="index.html">Accueil</a><span>/</span><span style="opacity:1">Carte cadeau</span></nav></div>
+  <section class="wrap gcp">
+    <div><div class="gcstage"><div class="giftcard"><img src="https://nfsenteurs.com/wp-content/uploads/2021/12/LOGO-NF-SENTEURS-PDF-SANS-FOND-.pdf-1.png" alt=""><span>CARTE CADEAU</span><em id="gcAmt">100 €</em></div></div></div>
+    <div class="buy">
+      <span class="eyebrow">Offrir</span>
+      <h1>La carte <span class="it">cadeau.</span></h1>
+      <p class="sub-t">Laissez-lui le plaisir de choisir parmi toutes nos maisons.</p>
+      <div class="opt-t">Montant <span id="lbl">100 €</span></div>
+      <div class="amounts" id="amts"></div>
+      <div class="field"><label for="to">Pour</label><input id="to" placeholder="Prénom du destinataire"></div>
+      <div class="field"><label for="msg">Votre message</label><textarea id="msg" placeholder="Quelques mots qui accompagneront la carte…"></textarea></div>
+      <button class="btn block" style="margin-top:22px" onclick="NF.toast('Maquette : carte cadeau ajoutée (produit Carte cadeau natif Shopify).')">Offrir cette carte · <span id="btnAmt">100 €</span></button>
+      <div class="acc">
+        <details open><summary>Comment ça marche</summary><div class="ab"><p>La carte est envoyée par e-mail avec votre message. Elle s’utilise en une ou plusieurs fois sur l’ensemble de la boutique.</p></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="data/products.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function(){
+  const a=[];for(let v=100;v<=500;v+=50)a.push(v);
+  const box=document.getElementById("amts");
+  box.innerHTML=a.map((v,i)=>`<button class="${i?"":"on"}" data-v="${v}">${v} €</button>`).join("");
+  box.addEventListener("click",e=>{ const b=e.target.closest("[data-v]"); if(!b) return; box.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); ["gcAmt","lbl","btnAmt"].forEach(id=>document.getElementById(id).textContent=b.dataset.v+" €"); });
+  NF.mount("gift");
+})();
+</script>
+</body>
+</html>

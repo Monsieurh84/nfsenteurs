@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NF Senteurs — Maison de parfums rares | Parfumerie de niche</title>
+<meta name="description" content="NF Senteurs, maison de parfums rares : une sélection de parfumeurs de niche indépendants. OJAR, Lorenzo Pazzaglia, Essential Parfums, Nysos, Majouri… Conseil olfactif personnalisé.">
+<meta property="og:title" content="NF Senteurs — Maison de parfums rares">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="https://nfsenteurs.com/wp-content/uploads/2021/12/LOGO-NF-SENTEURS-PDF-SANS-FOND-.pdf-1.png">
+</head>
+<body class="has-hero">
+
+<main id="main">
+  <section class="hero">
+    <div class="bg" style="background-image:url('https://nfsenteurs.com/wp-content/uploads/2026/06/Espace-de-reception-elegant-et-lumineux-1.png')"></div>
+    <div class="wrap hero-in">
+      <span class="eyebrow light reveal">Maison de parfums rares</span>
+      <h1 class="h-display h-xl reveal">Parfums rares,<br><em>maisons d’exception.</em></h1>
+      <p class="reveal">Entrez dans la boutique comme si vous y étiez : une sélection de parfumeurs indépendants, choisis un à un pour la noblesse de leurs matières.</p>
+      <div class="ctas reveal"><a class="btn light" href="boutique.html">Découvrir la boutique</a><a class="btn line-light" href="#familles">Trouver mon parfum</a></div>
+    </div>
+    <div class="hero-foot"><div class="wrap"><span><b id="kCrea">—</b> créations</span><span><b id="kMai">—</b> maisons de niche</span><span><b id="kFam">—</b> familles olfactives</span><span>Défiler ↓</span></div></div>
+  </section>
+
+  <!-- Nuancier des familles -->
+  <section class="sec" id="familles">
+    <div class="wrap">
+      <div class="sec-h">
+        <div class="reveal"><span class="eyebrow">Le nuancier NF</span><h2 class="h-display h-l">Trouver sa <span class="it">famille olfactive.</span></h2></div>
+        <div class="rail-nav"><button data-dir="-1" aria-label="Précédent">%L%</button><button data-dir="1" aria-label="Suivant">%R%</button></div>
+      </div>
+      <div class="rail nuancier"><div class="rail-track" id="fams"></div><div class="rail-prog"><i></i></div></div>
+    </div>
+  </section>
+
+  <!-- Nouveautés -->
+  <section class="sec bg-ivory" style="padding-top:clamp(70px,8vw,120px)">
+    <div class="wrap">
+      <div class="sec-h">
+        <div class="reveal"><span class="eyebrow">Arrivages</span><h2 class="h-display h-l">Les dernières <span class="it">fragrances.</span></h2></div>
+        <div style="display:flex;gap:28px;align-items:center"><a class="link-u" href="boutique.html">Tout voir %A%</a><div class="rail-nav"><button data-dir="-1" aria-label="Précédent">%L%</button><button data-dir="1" aria-label="Suivant">%R%</button></div></div>
+      </div>
+      <div class="rail"><div class="rail-track" id="news"></div><div class="rail-prog"><i></i></div></div>
+    </div>
+  </section>
+
+  <!-- La boutique -->
+  <section class="split bg-onyx">
+    <div class="media"><img src="https://nfsenteurs.com/wp-content/uploads/2026/06/Espace-de-reception-elegant-et-lumineux-1.png" alt="La boutique NF Senteurs : comptoir en onyx éclairé et niches de flacons" loading="lazy" style="object-position:70% 50%"></div>
+    <div class="copy">
+      <span class="eyebrow light reveal">La boutique</span>
+      <h2 class="h-display h-l reveal">Le comptoir d’onyx,<br><span class="it" style="color:var(--gold-2)">les flacons rares.</span></h2>
+      <p class="reveal">Ici, chaque parfum se découvre lentement. On le sent sur mouillette, puis sur peau, on en parle. C’est cette expérience que nous avons voulu retrouver en ligne : peu de références, mais toutes choisies, et un conseil à chaque étape.</p>
+      <div class="reveal"><a class="btn line-light" href="maisons.html" style="margin-top:14px">Rencontrer nos maisons</a></div>
+      <div class="facts reveal"><div><b id="fCrea">—</b><span>Créations</span></div><div><b id="fMai">—</b><span>Maisons</span></div><div><b id="fFam">—</b><span>Familles</span></div></div>
+    </div>
+  </section>
+
+  <!-- Succès -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h center reveal"><span class="eyebrow">Une sélection d’exception</span><h2 class="h-display h-l">Nos plus grands <span class="it">succès.</span></h2></div>
+      <div class="grid" id="best"></div>
+      <div style="text-align:center;margin-top:60px"><a class="btn ghost" href="boutique.html">Voir tous les parfums</a></div>
+    </div>
+  </section>
+
+  <!-- Maisons -->
+  <section class="sec bg-ivory">
+    <div class="wrap">
+      <div class="sec-h">
+        <div class="reveal"><span class="eyebrow">Nos maisons</span><h2 class="h-display h-l">Des parfumeurs <span class="it">indépendants.</span></h2></div>
+        <a class="link-u" href="maisons.html">Toutes les maisons %A%</a>
+      </div>
+      <div class="wall" id="wall"></div>
+    </div>
+  </section>
+
+  <!-- Offrir -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h reveal"><div><span class="eyebrow">Offrir</span><h2 class="h-display h-l">L’art d’offrir <span class="it">un parfum.</span></h2></div></div>
+      <div class="duo">
+        <a href="carte-cadeau.html">
+          <div class="gc"><div class="giftcard"><img src="https://nfsenteurs.com/wp-content/uploads/2021/12/LOGO-NF-SENTEURS-PDF-SANS-FOND-.pdf-1.png" alt=""><span>CARTE CADEAU</span><em>250 €</em></div></div>
+          <div class="in"><span class="eyebrow light">De 100 à 500 €</span><h3 class="h-display h-m">La carte cadeau</h3><span class="link-u">Choisir un montant %A%</span></div>
+        </a>
+        <a href="#" id="coffretLink">
+          <img id="coffretImg" src="" alt="Coffret découverte NF Senteurs" loading="lazy" style="object-fit:contain;padding:8% 18% 28%;background:#fff">
+          <div class="in"><span class="eyebrow light">Pour hésiter en beauté</span><h3 class="h-display h-m">Le coffret découverte</h3><span class="link-u">Découvrir le coffret %A%</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promesses -->
+  <section class="sec tight" style="padding-top:0">
+    <div class="wrap promises">
+      <div><svg viewBox="0 0 28 28"><path d="M14 3l3 7 7 .6-5.4 4.6 1.7 7.3L14 18.7l-6.3 3.8 1.7-7.3L4 10.6l7-.6z"/></svg><b>Une sélection exigeante</b><p>Uniquement des maisons de niche, choisies pour leurs matières.</p></div>
+      <div><svg viewBox="0 0 28 28"><path d="M5 20c2-6 5-9 9-9s7 3 9 9"/><circle cx="14" cy="7" r="3.5"/></svg><b>Conseil personnalisé</b><p>Un doute ? Nous vous orientons vers la fragrance qui vous ressemble.</p></div>
+      <div><svg viewBox="0 0 28 28"><rect x="5" y="12" width="18" height="12"/><path d="M9 12V9a5 5 0 0 1 10 0v3"/></svg><b>Paiement sécurisé</b><p>Carte bancaire, Apple Pay et PayPal, en toute sérénité.</p></div>
+      <div><svg viewBox="0 0 28 28"><path d="M4 10h20v14H4zM4 10l10-6 10 6M14 10v14"/></svg><b>Emballage soigné</b><p>Chaque flacon est préparé et protégé avec le plus grand soin.</p></div>
+    </div>
+  </section>
+</main>
+
+<script src="data/products.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function(){
+  const {P,B,FAM,card,famCount,euro,esc,I}=NF;
+  document.body.innerHTML=document.body.innerHTML.replaceAll("%L%",I.arrowL).replaceAll("%R%",I.arrowR).replaceAll("%A%",I.arrow);
+
+  const fams=Object.keys(FAM).filter(f=>famCount(f)>0).sort((a,b)=>famCount(b)-famCount(a));
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.textContent=v;};
+  ["kCrea","fCrea"].forEach(i=>set(i,P.length)); ["kMai","fMai"].forEach(i=>set(i,B.length)); ["kFam","fFam"].forEach(i=>set(i,fams.length));
+
+  // Nuancier
+  document.getElementById("fams").innerHTML=fams.map(f=>{ const d=FAM[f];
+    const ex=P.filter(p=>p.fam[0]===f).slice(0,1)[0]||P.find(p=>p.fam.includes(f));
+    return `<a class="swatch${d.light?" light":""}" href="boutique.html?famille=${encodeURIComponent(f)}" style="--c:${d.c}">
+      <div class="chip"><span class="dot"></span><span class="count num">${famCount(f)}</span><div class="tint"></div><span class="code">${d.code}</span><span class="nm">${f}</span></div>
+      <div class="lbl"><span>${ex?esc(ex.n):""}</span><b style="font-size:10px;letter-spacing:.2em">→</b></div></a>`; }).join("");
+
+  // Nouveautés (ordre du catalogue = derniers ajouts)
+  const fresh=P.filter(p=>!/carte cadeau|coffret/i.test(p.n)).slice(0,12);
+  const newSet=new Set(fresh.slice(0,6).map(p=>p.s));
+  document.getElementById("news").innerHTML=fresh.map(p=>card(p,{newSet})).join("");
+
+  // Succès (sélection actuelle de la page d'accueil)
+  const bestNames=["La Rose des Roses","Imperial Vanilla","Ciel d’Orage","Bois Impérial","Abyssoria","Fleur de Socotra","Stallion Soul","Extreme Passion"];
+  const norm=s=>s.normalize("NFD").replace(/[̀-ͯ’']/g,"").toLowerCase();
+  let best=bestNames.map(n=>P.find(p=>norm(p.n)===norm(n))).filter(Boolean);
+  if(best.length<8) best=best.concat(P.filter(p=>!best.includes(p)&&!/carte|coffret/i.test(p.n)).slice(0,8-best.length));
+  document.getElementById("best").innerHTML=best.map(p=>card(p)).join("");
+
+  // Mur des maisons
+  document.getElementById("wall").innerHTML=[...B].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>`<a href="maison.html?m=${b.slug}" title="${esc(b.name)}"><img src="${b.logo}" alt="${esc(b.name)}" loading="lazy"><span class="c">${P.filter(p=>p.b===b.name).length} créations</span></a>`).join("");
+
+  // Coffret
+  const cof=P.find(p=>/coffret/i.test(p.n));
+  if(cof){ document.getElementById("coffretLink").href="produit.html?p="+cof.s; document.getElementById("coffretImg").src=cof.img[0]; }
+  else { document.getElementById("coffretImg").src=(P.find(p=>/imperial/i.test(p.n))||P[0]).img[0]; document.getElementById("coffretLink").href="boutique.html"; }
+
+  NF.mount("home");
+})();
+</script>
+</body>
+</html>

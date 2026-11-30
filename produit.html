@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parfum — NF Senteurs</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="https://nfsenteurs.com/wp-content/uploads/2021/12/LOGO-NF-SENTEURS-PDF-SANS-FOND-.pdf-1.png">
+</head>
+<body>
+<main id="main"></main>
+
+<script src="data/products.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function(){
+  const {P,FAM,card,pastille,euro,esc,brandOf,slugify,I,store,cart}=NF;
+  const slug=new URL(location.href).searchParams.get("p");
+  const p=P.find(x=>x.s===slug)||P.find(x=>/imperial vanilla/i.test(x.n))||P[0];
+  const br=brandOf(p.b)||{name:p.b,slug:slugify(p.b),logo:"",desc:""};
+  const sizes=(p.sz||"").split("/").map(s=>s.trim()).filter(s=>/ml/i.test(s)).sort((a,b)=>parseInt(a)-parseInt(b)).map(s=>s.replace(/\s*ml/i," ml"));
+  const split=s=>(s||"").split(/,\s*/).map(x=>x.trim()).filter(Boolean);
+  const words=s=>(s||"").split(/(?=[A-ZÀÂÉÈÊÎÔÛÇ])/).map(x=>x.trim()).filter(Boolean);
+  const tiers=[
+    {rn:"I",  t:"Notes de tête",  w:"À l’ouverture du flacon", n:split(p.top)},
+    {rn:"II", t:"Notes de cœur",  w:"L’âme du parfum, une heure après", n:split(p.heart)},
+    {rn:"III",t:"Notes de fond",  w:"La signature qui persiste", n:split(p.base)}
+  ];
+  const hasPyr=tiers.some(t=>t.n.length);
+  const conc=/extrait/i.test(p.sh+p.n)?"Extrait de parfum":/eau de toilette/i.test(p.sh)?"Eau de toilette":"Eau de parfum";
+  const imgs=p.img.length?p.img:[""];
+  const wish=store.get("wish",[]).includes(p.s);
+  const same=P.filter(x=>x.s!==p.s&&x.fam.some(f=>p.fam.includes(f))&&!/carte|coffret/i.test(x.n)).sort((a,b)=>b.fam.filter(f=>p.fam.includes(f)).length-a.fam.filter(f=>p.fam.includes(f)).length).slice(0,10);
+  const house=P.filter(x=>x.s!==p.s&&x.b===p.b);
+
+  document.title=`${p.n} — ${p.b} | ${conc} | NF Senteurs`;
+  document.querySelector('meta[name="description"]').content=`${p.n} de ${p.b} : ${p.sh||conc}. Disponible chez NF Senteurs, maison de parfums rares.`.slice(0,158);
+
+  const main=document.getElementById("main");
+  main.innerHTML=`
+  <div class="wrap" style="padding-top:28px">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><a href="boutique.html">Boutique</a><span>/</span><a href="maison.html?m=${br.slug}">${esc(p.b)}</a><span>/</span><span style="opacity:1">${esc(p.n)}</span></nav>
+  </div>
+
+  <section class="wrap pdp">
+    <div>
+      <div class="gal">
+        <div class="thumbs" ${imgs.length<2?'style="display:none"':""}>${imgs.map((s,i)=>`<button class="${i?"":"on"}" data-i="${i}" aria-label="Vue ${i+1}"><img src="${s}" alt="" loading="lazy"></button>`).join("")}</div>
+        <div ${imgs.length<2?'style="grid-column:1/-1"':""}>
+          <div class="stage" id="stage"><span class="badge">${esc(p.b)}</span><img id="mainImg" src="${imgs[0]}" alt="${esc(p.n)} – ${esc(p.b)}, flacon ${esc(sizes[0]||"")}"><span class="hint">Survoler pour zoomer</span></div>
+          <div class="dots">${imgs.length>1?imgs.map((s,i)=>`<i class="${i?"":"on"}"></i>`).join(""):""}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="buy">
+      <div class="bl">
+        <a class="brandlogo" href="maison.html?m=${br.slug}" title="${esc(p.b)}">${br.logo?`<img src="${br.logo}" alt="${esc(p.b)}">`:`<span class="eyebrow">${esc(p.b)}</span>`}</a>
+        <span class="ref">${conc}</span>
+      </div>
+      <h1>${esc(p.n)}</h1>
+      ${p.sh?`<p class="sub-t">${esc(p.sh.replace(/—.*$/,"").trim()||p.sh)}</p>`:""}
+      <div class="pastilles">${p.fam.map(f=>pastille(f,true)).join("")}</div>
+      <div class="pr"><b class="num" id="price">${euro(p.pr)}</b><span>TTC${sizes[0]?" · "+esc(sizes[0]):""}</span><span class="stock">${p.stock===false?'<i style="background:#b3542f;box-shadow:0 0 0 4px rgba(179,84,47,.15)"></i>Sur commande':'<i></i>En stock'}</span></div>
+
+      ${sizes.length?`<div class="opt-t">Contenance <span id="szLbl">${esc(sizes[0])}</span></div>
+      <div class="sizes">${sizes.map((s,i)=>`<button class="${i?"":"on"}" data-sz="${esc(s)}"><b>${esc(s)}</b><small>${conc.replace("Eau de ","EDP ").replace("Extrait de parfum","Extrait")}</small></button>`).join("")}</div>`:""}
+
+      <div class="atc">
+        <div class="qty"><button data-qm="-1" aria-label="Moins">–</button><span id="qv">1</span><button data-qm="1" aria-label="Plus">+</button></div>
+        <button class="btn" id="addBtn">Ajouter au panier</button>
+        <button class="w${wish?" on":""}" data-wish="${p.s}" aria-label="Ajouter à mes envies">${I.heart}</button>
+      </div>
+
+      <div class="reas">
+        <div><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Paiement<br>sécurisé</div>
+        <div><svg viewBox="0 0 24 24"><path d="M3 9h18v12H3zM3 9l9-5 9 5M12 9v12"/></svg>Emballage<br>soigné</div>
+        <div><svg viewBox="0 0 24 24"><path d="M4 19c1.6-4.5 4.4-7 8-7s6.4 2.5 8 7"/><circle cx="12" cy="6" r="3"/></svg>Conseil<br>personnalisé</div>
+      </div>
+
+      <div class="acc">
+        <details open><summary>Description</summary><div class="ab">${p.de?`<p>${esc(p.de)}</p>`:""}${p.sh&&p.sh!==p.de?`<p style="font-family:var(--f-serif);font-style:italic">${esc(p.sh)}</p>`:""}</div></details>
+        <details><summary>Caractéristiques</summary><div class="ab"><dl>
+          <dt>Maison</dt><dd><a href="maison.html?m=${br.slug}" style="text-decoration:underline;text-underline-offset:3px">${esc(p.b)}</a></dd>
+          ${p.perf?`<dt>Parfumeur</dt><dd>${esc(p.perf)}</dd>`:""}
+          <dt>Concentration</dt><dd>${conc}</dd>
+          ${sizes.length?`<dt>Contenance</dt><dd>${esc(sizes.join(" · "))}</dd>`:""}
+          <dt>Famille${p.fam.length>1?"s":""}</dt><dd>${esc(p.fam.join(", "))||"—"}</dd>
+        </dl></div></details>
+        <details><summary>Conseils d’application</summary><div class="ab"><p>Vaporisez sur les points de pulsation — poignets, cou, derrière les oreilles — sans frotter, pour laisser les notes se déployer.</p><p>Conservez le flacon à l’abri de la lumière et des variations de température.</p></div></details>
+        <details><summary>Livraison & retours</summary><div class="ab"><p>Chaque commande est préparée à la main et protégée avec soin. Les délais, frais et conditions de retour sont détaillés dans nos conditions générales de vente.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  ${hasPyr?`
+  <section class="sec bg-ivory" id="pyramide">
+    <div class="wrap pyr">
+      <div class="reveal">
+        <span class="eyebrow">La composition olfactive</span>
+        <h2 class="h-display h-l" style="margin:14px 0 22px">${esc(p.n)}, <span class="it">note après note.</span></h2>
+        <p class="lead" style="margin:0">Un parfum se raconte en trois temps : ce que l’on sent d’abord, ce qui s’installe, puis ce qui reste sur la peau.</p>
+      </div>
+      <div class="reveal">
+        <div class="pyr-cols">${tiers.map(t=>`<div class="tier"><span class="rn">${t.rn}</span><h3>${t.t}</h3><p class="when">${t.w}</p><ul>${(t.n.length?t.n:["—"]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`).join("")}</div>
+        <div class="evap"><div></div><div></div><div></div></div>
+        <div class="evapl"><span>0 – 15 min</span><span>1 – 4 h</span><span>4 h et plus</span></div>
+      </div>
+    </div>
+    ${(p.occ||p.prof)?`<div class="wrap"><div class="traits">
+      ${p.occ?`<div><h4>Pour quand</h4><div class="chips">${words(p.occ).map(w=>`<span>${esc(w)}</span>`).join("")}</div></div>`:""}
+      ${p.prof?`<div><h4>Son caractère</h4><div class="chips">${words(p.prof).map(w=>`<span>${esc(w)}</span>`).join("")}</div></div>`:""}
+    </div></div>`:""}
+  </section>`:(p.notes&&p.notes.length?`<section class="sec tight bg-ivory"><div class="wrap"><span class="eyebrow">Les notes</span><div class="chips" style="margin-top:20px">${p.notes.map(n=>`<span>${esc(n)}</span>`).join("")}</div></div></section>`:"")}
+
+  ${br.logo?`
+  <section class="sec tight"><div class="wrap">
+    <div class="story reveal">
+      <div class="lg"><img src="${br.logo}" alt="${esc(p.b)}" loading="lazy"></div>
+      <div class="tx"><span class="eyebrow">La maison</span><h2 class="h-display h-m">${esc(p.b)}</h2><p>${esc(br.desc||"Une maison de parfumerie indépendante, sélectionnée par NF Senteurs pour la singularité de ses créations.")}</p><a class="link-u" href="maison.html?m=${br.slug}">Les ${house.length+1} créations de la maison ${I.arrow}</a></div>
+    </div>
+  </div></section>`:""}
+
+  ${same.length?`
+  <section class="sec" style="padding-top:clamp(40px,5vw,70px)"><div class="wrap">
+    <div class="sec-h"><div><span class="eyebrow">Dans la même famille</span><h2 class="h-display h-m">Vous aimerez <span class="it">aussi.</span></h2></div>
+      <div class="rail-nav"><button data-dir="-1" aria-label="Précédent">${I.arrowL}</button><button data-dir="1" aria-label="Suivant">${I.arrowR}</button></div></div>
+    <div class="rail"><div class="rail-track">${same.map(x=>card(x)).join("")}</div><div class="rail-prog"><i></i></div></div>
+  </div></section>`:""}
+
+  ${house.length?`
+  <section class="sec bg-ivory"><div class="wrap">
+    <div class="sec-h"><div><span class="eyebrow">${esc(p.b)}</span><h2 class="h-display h-m">De la même <span class="it">maison.</span></h2></div>
+      <div class="rail-nav"><button data-dir="-1" aria-label="Précédent">${I.arrowL}</button><button data-dir="1" aria-label="Suivant">${I.arrowR}</button></div></div>
+    <div class="rail"><div class="rail-track">${house.map(x=>card(x)).join("")}</div><div class="rail-prog"><i></i></div></div>
+  </div></section>`:""}
+
+  <div class="sticky-atc" id="sticky"><div class="wrap"><div class="ph"><img src="${imgs[0]}" alt=""></div><div class="t"><b>${esc(p.n)}</b><span>${esc(p.b)} · <span class="num">${euro(p.pr)}</span></span></div><button class="btn" id="addBtn2">Ajouter</button></div></div>
+  `;
+
+  // Données structurées (SEO)
+  const ld={"@context":"https://schema.org","@type":"Product",name:p.n,image:imgs,description:p.de||p.sh,brand:{"@type":"Brand",name:p.b},category:"Parfum > "+(p.fam[0]||"Niche"),
+    offers:{"@type":"Offer",priceCurrency:"EUR",price:p.pr,availability:p.stock===false?"https://schema.org/BackOrder":"https://schema.org/InStock",seller:{"@type":"Organization",name:"NF Senteurs"}}};
+  const s=document.createElement("script"); s.type="application/ld+json"; s.textContent=JSON.stringify(ld); document.head.appendChild(s);
+
+  NF.mount("shop");
+
+  // Galerie + zoom
+  const stage=document.getElementById("stage"), mi=document.getElementById("mainImg"); let gi=0;
+  const show=i=>{ gi=(i+imgs.length)%imgs.length; mi.style.opacity=0; setTimeout(()=>{ mi.src=imgs[gi]; mi.style.opacity=1; },180);
+    document.querySelectorAll(".thumbs button").forEach((b,k)=>b.classList.toggle("on",k===gi)); document.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===gi)); };
+  document.querySelectorAll(".thumbs button").forEach(b=>b.addEventListener("click",()=>show(+b.dataset.i)));
+  if(matchMedia("(hover:hover)").matches){
+    stage.addEventListener("mousemove",e=>{ const r=stage.getBoundingClientRect(); mi.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`; stage.classList.add("zoom"); });
+    stage.addEventListener("mouseleave",()=>stage.classList.remove("zoom"));
+  } else {
+    let x0=null; stage.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
+    stage.addEventListener("touchend",e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) show(gi+(dx<0?1:-1)); x0=null; });
+    stage.querySelector(".hint").textContent=imgs.length>1?"Glisser":"";
+  }
+
+  // Contenance / quantité / ajout
+  let size=sizes[0]||"", q=1;
+  document.querySelectorAll("[data-sz]").forEach(b=>b.addEventListener("click",()=>{ size=b.dataset.sz; document.querySelectorAll("[data-sz]").forEach(x=>x.classList.toggle("on",x===b)); document.getElementById("szLbl").textContent=size; }));
+  document.querySelectorAll("[data-qm]").forEach(b=>b.addEventListener("click",()=>{ q=Math.max(1,q+ +b.dataset.qm); document.getElementById("qv").textContent=q; }));
+  const add=()=>cart.add(p.s,size,q);
+  document.getElementById("addBtn").addEventListener("click",add);
+  document.getElementById("addBtn2").addEventListener("click",add);
+
+  // Barre d'achat collante
+  const sticky=document.getElementById("sticky"), btn=document.getElementById("addBtn");
+  new IntersectionObserver(([e])=>sticky.classList.toggle("on",!e.isIntersecting && e.boundingClientRect.top<0)).observe(btn);
+})();
+</script>
+</body>
+</html>

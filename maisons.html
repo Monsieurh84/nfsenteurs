@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nos maisons — Parfumeurs de niche | NF Senteurs</title>
+<meta name="description" content="Les maisons de parfum de niche sélectionnées par NF Senteurs : OJAR, Lorenzo Pazzaglia, Essential Parfums, Nysos, Majouri, Phenom, Librery…">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="https://nfsenteurs.com/wp-content/uploads/2021/12/LOGO-NF-SENTEURS-PDF-SANS-FOND-.pdf-1.png">
+</head>
+<body>
+<main id="main">
+  <section class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span style="opacity:1">Nos maisons</span></nav>
+    <h1 class="h-display h-l"><span id="nb"></span> maisons, <span class="it">une exigence.</span></h1>
+    <p class="lead">Des parfumeurs indépendants venus de Paris, d’Italie, du Golfe ou d’ailleurs. Nous les avons choisis pour leurs matières, leur audace et la tenue de leurs créations.</p>
+    <nav class="az" id="az" aria-label="Accès par lettre"></nav>
+  </div></section>
+  <div class="wrap houses" id="houses"></div>
+</main>
+<script src="data/products.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function(){
+  const {P,B,esc,I}=NF;
+  const bs=[...B].sort((a,b)=>a.name.localeCompare(b.name));
+  document.getElementById("nb").textContent=bs.length;
+  const letters=[...new Set(bs.map(b=>b.name[0].toUpperCase()))];
+  document.getElementById("az").innerHTML=letters.map(l=>`<a href="#l-${l}">${l}</a>`).join("");
+  let seen=new Set();
+  document.getElementById("houses").innerHTML=bs.map(b=>{ const ps=P.filter(p=>p.b===b.name); const L=b.name[0].toUpperCase(); const id=seen.has(L)?"":` id="l-${L}"`; seen.add(L);
+    return `<a class="house reveal"${id} href="maison.html?m=${b.slug}" style="scroll-margin-top:120px">
+      <div class="lg"><img src="${b.logo}" alt="${esc(b.name)}" loading="lazy"></div>
+      <div class="bt"><span class="eyebrow">${esc(b.name)}</span><p>${esc(b.desc||"")}</p><div class="ft"><span>${ps.length} création${ps.length>1?"s":""}</span><span>Découvrir →</span></div></div>
+      <div class="strip">${ps.slice(0,4).map(p=>`<span><img src="${p.img[0]}" alt="" loading="lazy"></span>`).join("")}${"<span></span>".repeat(Math.max(0,4-ps.length))}</div>
+    </a>`; }).join("");
+  NF.mount("maisons");
+})();
+</script>
+</body>
+</html>
