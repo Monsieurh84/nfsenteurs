@@ -30,6 +30,9 @@ const FAM = {
 const famName = f => { if(!f) return f; const k=Object.keys(FAM).find(k=>k.toLowerCase()===f.toLowerCase()); return k||f; };
 P.forEach(p=>{ p.fam=(p.fam||[]).map(famName); });
 
+const ING = window.NF_ING || null;
+const famImg = (f,w) => ING && ING.fam[f] ? ING.byKey(ING.fam[f],w) : "";
+const noteImg = (n,w) => ING ? ING.url(n,w) : "";
 const slugify = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const euro = n => (Math.round(n*100)/100).toLocaleString("fr-FR",{minimumFractionDigits: n%1?2:0, maximumFractionDigits:2})+" €";
 const esc = s => String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
@@ -90,10 +93,11 @@ function header(active){
     Array(2).fill(`<span>Maison de parfums rares</span><span>${B.length} maisons de niche sélectionnées</span><span>Conseil olfactif personnalisé</span><span>Emballage soigné</span><span>Paiement sécurisé</span>`).join("")
   }</div></div>
   <header class="hdr" id="hdr">
-    <div class="wrap hdr-in">
+    <div class="hdr-in">
       <div style="display:flex;align-items:center;gap:22px;height:100%">
         <button class="burger tools-b" data-open="mnav" aria-label="Menu">${I.burger.replace('<svg','<svg width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.3"')}</button>
         <ul class="nav">
+          <li><a class="top${active==="home"?" on":""}" href="index.html">Accueil</a></li>
           <li><a class="top${active==="shop"?" on":""}" href="boutique.html">Boutique</a></li>
           <li><a class="top${active==="maisons"?" on":""}" href="maisons.html">Nos maisons ${I.chev}</a>
             <div class="mega"><div class="mega-in">
@@ -105,7 +109,7 @@ function header(active){
           <li><a class="top${active==="familles"?" on":""}" href="boutique.html">Familles ${I.chev}</a>
             <div class="mega"><div class="mega-in" style="grid-template-columns:240px minmax(0,1fr)">
               <div><span class="eyebrow">Le nuancier</span><h4 style="margin-top:14px">Trouver sa<br><span class="it">famille olfactive</span></h4><p>Chaque parfum porte sa pastille : la couleur de sa famille, du premier regard.</p><a class="link-u" href="boutique.html">Tout le catalogue ${I.arrow}</a></div>
-              <div class="mega-fams">${fams.map(f=>`<a href="boutique.html?famille=${encodeURIComponent(f)}" style="--c:${FAM[f].c}"><i></i>${f}<small>${famCount(f)}</small></a>`).join("")}</div>
+              <div class="mega-fams">${fams.map(f=>`<a href="boutique.html?famille=${encodeURIComponent(f)}" style="--c:${FAM[f].c}">${famImg(f,80)?`<img src="${famImg(f,80)}" alt="" loading="lazy">`:"<i></i>"}<span>${f}</span><small>${famCount(f)}</small></a>`).join("")}</div>
             </div></div>
           </li>
           <li><a class="top${active==="gift"?" on":""}" href="carte-cadeau.html">Carte cadeau</a></li>
@@ -136,6 +140,7 @@ function overlays(){
   <aside class="drawer left" id="mnav" aria-label="Menu" style="overflow:hidden">
     <div class="drawer-h"><img src="${LOGO}" alt="NF Senteurs" style="height:44px"><button class="x" data-close>${I.x}</button></div>
     <div class="drawer-b"><nav class="mnav">
+      <a href="index.html">Accueil</a>
       <a href="boutique.html">Boutique ${I.arrowR.replace('<svg','<svg width="16" stroke="currentColor" fill="none"')}</a>
       <button data-panel="pMaisons">Nos maisons ${I.arrowR.replace('<svg','<svg width="16" stroke="currentColor" fill="none"')}</button>
       <button data-panel="pFam">Familles olfactives ${I.arrowR.replace('<svg','<svg width="16" stroke="currentColor" fill="none"')}</button>
@@ -146,7 +151,7 @@ function overlays(){
     <div class="mpanel" id="pMaisons"><div class="drawer-h"><button class="back" data-back>${I.arrowL.replace('<svg','<svg width="14" stroke="currentColor" fill="none"')} Retour</button><button class="x" data-close>${I.x}</button></div>
       <div class="drawer-b"><p class="eyebrow" style="margin:10px 0 16px">Nos maisons</p><div class="mgrid">${brandsSorted.map(b=>`<a href="maison.html?m=${b.slug}"><img src="${b.logo}" alt="${esc(b.name)}" loading="lazy"></a>`).join("")}</div><p style="margin-top:22px"><a class="link-u" href="maisons.html">Toutes les maisons</a></p></div></div>
     <div class="mpanel" id="pFam"><div class="drawer-h"><button class="back" data-back>${I.arrowL.replace('<svg','<svg width="14" stroke="currentColor" fill="none"')} Retour</button><button class="x" data-close>${I.x}</button></div>
-      <div class="drawer-b mfam"><p class="eyebrow" style="margin:10px 0 6px">Familles olfactives</p>${fams.map(f=>`<a href="boutique.html?famille=${encodeURIComponent(f)}" style="--c:${FAM[f].c}"><i></i>${f}<small style="margin-left:auto;color:var(--mute);font-family:var(--f-sans);font-size:12px">${famCount(f)}</small></a>`).join("")}</div></div>
+      <div class="drawer-b mfam"><p class="eyebrow" style="margin:10px 0 6px">Familles olfactives</p>${fams.map(f=>`<a href="boutique.html?famille=${encodeURIComponent(f)}" style="--c:${FAM[f].c}">${famImg(f,80)?`<img src="${famImg(f,80)}" alt="" loading="lazy">`:"<i></i>"}${f}<small style="margin-left:auto;color:var(--mute);font-family:var(--f-sans);font-size:12px">${famCount(f)}</small></a>`).join("")}</div></div>
   </aside>
   <div class="search" id="search" role="dialog" aria-label="Recherche">
     <div class="search-in">
@@ -243,7 +248,7 @@ function mount(active){
   cart.render();
   const hdr=document.getElementById("hdr");
   if(document.body.classList.contains("has-hero")){ hdr.classList.add("clear"); }
-  const onS=()=>{ const y=window.scrollY; hdr.classList.toggle("scrolled",y>40); if(document.body.classList.contains("has-hero")) hdr.classList.toggle("clear",y<window.innerHeight*.75); };
+  const onS=()=>{ const y=window.scrollY; hdr.classList.toggle("scrolled",y>40); if(document.body.classList.contains("has-hero")) hdr.classList.toggle("clear",y<8); };
   window.addEventListener("scroll",onS,{passive:true}); onS();
   document.addEventListener("click",e=>{
     const t=e.target.closest("[data-open],[data-close],[data-add],[data-wish],[data-q],[data-rm],[data-panel],[data-back]"); if(!t){ if(e.target.id==="veil") closeAll(); return; }
@@ -265,5 +270,5 @@ function mount(active){
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 }
 
-window.NF={LOGO,P,B,FAM,famName,slugify,euro,esc,card,pastille,brandOf,famCount,cart,toast,mount,rail,store,I,open,closeAll};
+window.NF={famImg,noteImg,LOGO,P,B,FAM,famName,slugify,euro,esc,card,pastille,brandOf,famCount,cart,toast,mount,rail,store,I,open,closeAll};
 })();

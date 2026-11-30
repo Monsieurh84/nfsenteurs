@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 <link rel="icon" href="https://nfsenteurs.com/wp-content/uploads/2021/12/LOGO-NF-SENTEURS-PDF-SANS-FOND-.pdf-1.png">
 </head>
 <body class="has-hero">
@@ -108,8 +108,9 @@
   </section>
 </main>
 
-<script src="data/products.js?v=4"></script>
-<script src="assets/js/app.js?v=4"></script>
+<script src="data/products.js?v=5"></script>
+<script src="data/ingredients.js?v=5"></script>
+<script src="assets/js/app.js?v=5"></script>
 <script>
 (function(){
   const {P,B,FAM,card,famCount,euro,esc,I}=NF;
@@ -123,7 +124,7 @@
   document.getElementById("fams").innerHTML=fams.map(f=>{ const d=FAM[f];
     const ex=P.filter(p=>p.fam[0]===f).slice(0,1)[0]||P.find(p=>p.fam.includes(f));
     return `<a class="swatch${d.light?" light":""}" href="boutique.html?famille=${encodeURIComponent(f)}" style="--c:${d.c}">
-      <div class="chip">${ex?`<img class="btl" src="${ex.img[0]}" alt="" loading="lazy">`:""}<span class="dot"></span><span class="count num">${famCount(f)}</span><div class="tint"></div><span class="code">${d.code}</span><span class="nm">${f}</span></div>
+      <div class="chip">${NF.famImg(f,500)?`<div class="ph" style="background-image:url('${NF.famImg(f,500)}')"></div>`:""}<span class="dot"></span><span class="count num">${famCount(f)}</span><div class="tint"></div><span class="code">${d.code}</span><span class="nm">${f}</span></div>
       <div class="lbl"><span>${ex?esc(ex.n):""}</span><b style="font-size:10px;letter-spacing:.2em">→</b></div></a>`; }).join("");
 
   // Nouveautés (ordre du catalogue = derniers ajouts)

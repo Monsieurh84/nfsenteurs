@@ -7,14 +7,15 @@
 <meta name="description" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 <link rel="icon" href="https://nfsenteurs.com/wp-content/uploads/2021/12/LOGO-NF-SENTEURS-PDF-SANS-FOND-.pdf-1.png">
 </head>
 <body>
 <main id="main"></main>
 
-<script src="data/products.js?v=4"></script>
-<script src="assets/js/app.js?v=4"></script>
+<script src="data/products.js?v=5"></script>
+<script src="data/ingredients.js?v=5"></script>
+<script src="assets/js/app.js?v=5"></script>
 <script>
 (function(){
   const {P,FAM,card,pastille,euro,esc,brandOf,slugify,I,store,cart}=NF;
@@ -30,6 +31,7 @@
     {rn:"III",t:"Notes de fond",  w:"La signature qui persiste", n:split(p.base)}
   ];
   const hasPyr=tiers.some(t=>t.n.length);
+  const keyNotes=[...new Set([tiers[0].n[0],tiers[1].n[0],tiers[2].n[0],tiers[2].n[1],tiers[1].n[1]].filter(Boolean))].slice(0,4);
   const conc=/extrait/i.test(p.sh+p.n)?"Extrait de parfum":/eau de toilette/i.test(p.sh)?"Eau de toilette":"Eau de parfum";
   const imgs=p.img.length?p.img:[""];
   const wish=store.get("wish",[]).includes(p.s);
@@ -50,7 +52,7 @@
       <div class="gal">
         <div class="thumbs" ${imgs.length<2?'style="display:none"':""}>${imgs.map((s,i)=>`<button class="${i?"":"on"}" data-i="${i}" aria-label="Vue ${i+1}"><img src="${s}" alt="" loading="lazy"></button>`).join("")}</div>
         <div ${imgs.length<2?'style="grid-column:1/-1"':""}>
-          <div class="stage" id="stage"><span class="badge">${esc(p.b)}</span><img id="mainImg" src="${imgs[0]}" alt="${esc(p.n)} – ${esc(p.b)}, flacon ${esc(sizes[0]||"")}"><span class="hint">Survoler pour zoomer</span></div>
+          <div class="stage" id="stage"><span class="badge">${esc(p.b)}</span><img id="mainImg" src="${imgs[0]}" alt="${esc(p.n)} – ${esc(p.b)}, flacon ${esc(sizes[0]||"")}"></div>
           <div class="dots">${imgs.length>1?imgs.map((s,i)=>`<i class="${i?"":"on"}"></i>`).join(""):""}</div>
         </div>
       </div>
@@ -64,6 +66,8 @@
       <h1>${esc(p.n)}</h1>
       ${p.sh?`<p class="sub-t">${esc(p.sh.replace(/—.*$/,"").trim()||p.sh)}</p>`:""}
       <div class="pastilles">${p.fam.map(f=>pastille(f,true)).join("")}</div>
+      ${keyNotes.length?`<p class="keynotes-t">Notes clés <a href="#pyramide">Voir la composition</a></p>
+      <div class="keynotes">${keyNotes.map(n=>`<a href="#pyramide" title="${esc(n)}"><img src="${NF.noteImg(n,160)}" alt="${esc(n)}" loading="lazy">${esc(n)}</a>`).join("")}</div>`:""}
       <div class="pr"><b class="num" id="price">${euro(p.pr)}</b><span>TTC${sizes[0]?" · "+esc(sizes[0]):""}</span><span class="stock">${p.stock===false?'<i style="background:#b3542f;box-shadow:0 0 0 4px rgba(179,84,47,.15)"></i>Sur commande':'<i></i>En stock'}</span></div>
 
       ${sizes.length?`<div class="opt-t">Contenance <span id="szLbl">${esc(sizes[0])}</span></div>
@@ -97,7 +101,7 @@
   </section>
 
   ${hasPyr?`
-  <section class="sec bg-ivory" id="pyramide">
+  <section class="sec bg-ivory" id="pyramide" style="scroll-margin-top:80px">
     <div class="wrap pyr">
       <div class="reveal">
         <span class="eyebrow">La composition olfactive</span>
@@ -105,7 +109,7 @@
         <p class="lead" style="margin:0">Un parfum se raconte en trois temps : ce que l’on sent d’abord, ce qui s’installe, puis ce qui reste sur la peau.</p>
       </div>
       <div class="reveal">
-        <div class="pyr-cols">${tiers.map(t=>`<div class="tier"><span class="rn">${t.rn}</span><h3>${t.t}</h3><p class="when">${t.w}</p><ul>${(t.n.length?t.n:["—"]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`).join("")}</div>
+        <div class="pyr-cols">${tiers.map(t=>`<div class="tier"><span class="rn">${t.rn}</span><h3>${t.t}</h3><p class="when">${t.w}</p><div class="notes">${t.n.map(n=>`<div class="note"><div class="ph"><img src="${NF.noteImg(n,200)}" alt="${esc(n)}" loading="lazy"></div><span>${esc(n)}</span></div>`).join("")||"<span>—</span>"}</div></div>`).join("")}</div>
         <div class="evap"><div></div><div></div><div></div></div>
         <div class="evapl"><span>0 – 15 min</span><span>1 – 4 h</span><span>4 h et plus</span></div>
       </div>
@@ -153,14 +157,8 @@
   const show=i=>{ gi=(i+imgs.length)%imgs.length; mi.style.opacity=0; setTimeout(()=>{ mi.src=imgs[gi]; mi.style.opacity=1; },180);
     document.querySelectorAll(".thumbs button").forEach((b,k)=>b.classList.toggle("on",k===gi)); document.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===gi)); };
   document.querySelectorAll(".thumbs button").forEach(b=>b.addEventListener("click",()=>show(+b.dataset.i)));
-  if(matchMedia("(hover:hover)").matches){
-    stage.addEventListener("mousemove",e=>{ const r=stage.getBoundingClientRect(); mi.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`; stage.classList.add("zoom"); });
-    stage.addEventListener("mouseleave",()=>stage.classList.remove("zoom"));
-  } else {
-    let x0=null; stage.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
-    stage.addEventListener("touchend",e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) show(gi+(dx<0?1:-1)); x0=null; });
-    stage.querySelector(".hint").textContent=imgs.length>1?"Glisser":"";
-  }
+  let x0=null; stage.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
+  stage.addEventListener("touchend",e=>{ if(x0==null||imgs.length<2) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) show(gi+(dx<0?1:-1)); x0=null; });
 
   // Contenance / quantité / ajout
   let size=sizes[0]||"", q=1;
