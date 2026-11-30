@@ -672,3 +672,11 @@ html.intro-on body{overflow:hidden}
 /* Vignettes posées sur une section beige : tuile blanche pour garder le contraste */
 .bg-ivory .card .frame,.bg-ivory .card .media{background:#fff}
 .bg-ivory .card .frame{box-shadow:0 1px 0 rgba(23,17,13,.03),0 18px 40px -30px rgba(23,17,13,.25)}
+
+/* Carte cadeau sans fond */
+.gcstage{background:none!important}
+.duo a.gift{background:transparent;color:var(--ink)}
+.duo a.gift::after{display:none}
+.duo a.gift .gc{background:none!important}
+.duo a.gift .eyebrow.light{color:var(--gold)}
+.duo a.gift .giftcard{width:min(400px,72%)}
