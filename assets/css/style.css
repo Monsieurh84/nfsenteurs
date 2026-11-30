@@ -668,3 +668,7 @@ html.intro-on body{overflow:hidden}
   .tier .note .ph{width:72px;height:72px}
   .keynotes{gap:10px}
 }
+
+/* Vignettes posées sur une section beige : tuile blanche pour garder le contraste */
+.bg-ivory .card .frame,.bg-ivory .card .media{background:#fff}
+.bg-ivory .card .frame{box-shadow:0 1px 0 rgba(23,17,13,.03),0 18px 40px -30px rgba(23,17,13,.25)}
