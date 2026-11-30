@@ -584,6 +584,20 @@ body.has-hero .hdr{margin-bottom:-100px}
   .topbar{font-size:9.5px}
   .acc .ab dl{grid-template-columns:1fr}
 }
+
+/* ---------- Animation d'ouverture ---------- */
+html.intro-on body{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:200;background:#120d0a;display:grid;place-items:center;cursor:pointer;clip-path:inset(0 0 0 0);transition:clip-path 1.15s cubic-bezier(.77,0,.18,1)}
+#intro.out{clip-path:inset(0 0 100% 0)}
+#intro .i-arch{display:none}
+#intro .i-in{display:flex;flex-direction:column;align-items:center;gap:22px;transition:opacity .6s,transform 1.1s cubic-bezier(.77,0,.18,1)}
+#intro.out .i-in{opacity:0;transform:translateY(-40px)}
+#intro img{width:clamp(120px,14vw,170px);filter:invert(1) brightness(1.4);opacity:0;transform:scale(.94);animation:iLogo 1.6s .2s cubic-bezier(.22,.61,.36,1) forwards}
+#intro .i-line{display:block;height:1px;width:0;background:linear-gradient(90deg,transparent,var(--gold-2),transparent);animation:iLine 1.3s .9s cubic-bezier(.22,.61,.36,1) forwards}
+#intro .i-t{margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#cdbca6;font-weight:600;opacity:0;animation:iTxt 1.4s 1.3s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes iLogo{0%{opacity:0;transform:scale(.94);filter:invert(1) brightness(1.4) blur(8px)}100%{opacity:1;transform:none;filter:invert(1) brightness(1.4) blur(0)}}
+@keyframes iLine{to{width:min(260px,60vw)}}
+@keyframes iTxt{0%{opacity:0;letter-spacing:.2em}100%{opacity:1;letter-spacing:.46em}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
 /* ---------- Notes en images ---------- */

@@ -196,3 +196,14 @@ section.sec.tight.bg-ivory[style*="border-top"]{background:var(--paper)!importan
 .card .media{border-radius:22px}
 .card .quick{transform:translateY(calc(100% + 30px))}
 .card:hover .quick{transform:none}
+
+/* Ouverture v2 : l'arche se dessine puis s'ouvre */
+#intro{background:var(--paper);clip-path:circle(150% at 50% 50%);transition:clip-path 1.3s cubic-bezier(.77,0,.18,1),opacity .4s 1s}
+#intro.out{clip-path:circle(0% at 50% 46%);opacity:0}
+#intro .i-arch{display:block;position:absolute;width:min(300px,62vw);height:auto;top:50%;left:50%;transform:translate(-50%,-52%)}
+#intro .i-arch path{fill:none;stroke:var(--gold-2);stroke-width:1;stroke-dasharray:760;stroke-dashoffset:760;animation:iArch 1.8s .1s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes iArch{to{stroke-dashoffset:0}}
+#intro img{filter:none;animation-name:iLogo2}
+@keyframes iLogo2{0%{opacity:0;transform:scale(.94);filter:blur(8px)}100%{opacity:1;transform:none;filter:blur(0)}}
+#intro .i-t{color:var(--ink-soft)}
+#intro .i-line{background:linear-gradient(90deg,transparent,var(--gold),transparent)}

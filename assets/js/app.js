@@ -242,7 +242,20 @@ function search(q){
 }
 
 /* ---------- Init ---------- */
+function intro(){
+  let force=/[?&]intro=1/.test(location.search), seen=false;
+  try{ seen=sessionStorage.getItem("nf_intro")==="1"; }catch(e){}
+  if((seen&&!force) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  try{ sessionStorage.setItem("nf_intro","1"); }catch(e){}
+  const el=document.createElement("div"); el.id="intro"; el.setAttribute("aria-hidden","true");
+  el.innerHTML=`<svg class="i-arch" viewBox="0 0 200 280"><path d="M10 280 V100 A90 90 0 0 1 190 100 V280"/></svg>
+    <div class="i-in"><img src="${LOGO}" alt=""><span class="i-line"></span><p class="i-t">Maison de parfums rares</p></div>`;
+  document.body.appendChild(el); document.documentElement.classList.add("intro-on");
+  const end=()=>{ if(el.classList.contains("out")) return; el.classList.add("out"); document.documentElement.classList.remove("intro-on"); setTimeout(()=>el.remove(),1300); };
+  el.addEventListener("click",end); setTimeout(end,3100);
+}
 function mount(active){
+  if(active==="home") intro();
   document.body.insertAdjacentHTML("afterbegin",header(active));
   document.body.insertAdjacentHTML("beforeend",footer()+overlays());
   cart.render();
