@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boutique — Parfums de niche | NF Senteurs</title>
+<meta name="description" content="Tous les parfums de niche NF Senteurs : filtrez par famille olfactive, par maison ou par prix.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=6"><link rel="stylesheet" href="v2.css?v=1">
+<link rel="icon" href="https://nfsenteurs.com/wp-content/uploads/2021/12/LOGO-NF-SENTEURS-PDF-SANS-FOND-.pdf-1.png">
+</head>
+<body>
+<main id="main">
+  <section class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span style="opacity:1" id="crumb">Boutique</span></nav>
+    <h1 class="h-display h-l" id="title">Tous nos <span class="it">parfums.</span></h1>
+    <p class="lead" id="intro">Des créations de niche, réunies maison par maison. Affinez par famille olfactive : la pastille de couleur vous guide.</p>
+  </div></section>
+
+  <div class="wrap">
+    <div class="rail nuancier" style="padding-top:34px"><div class="rail-track" id="famStrip" style="gap:8px"></div></div>
+  </div>
+
+  <div class="wrap coll">
+    <aside class="facets" id="facets" aria-label="Filtres"></aside>
+    <div>
+      <div class="tb">
+        <button class="btn ghost mfilter" style="height:42px;padding:0 18px" data-open="fdrawer">Filtrer</button>
+        <span class="count" id="count"></span>
+        <label><span class="sr">Trier</span><select id="sort">
+          <option value="new">Nouveautés</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option><option value="az">Nom A → Z</option>
+        </select></label>
+      </div>
+      <div class="active-f" id="active"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+
+  <aside class="drawer left" id="fdrawer" aria-label="Filtres">
+    <div class="drawer-h"><b>Filtrer</b><button class="x" data-close>✕</button></div>
+    <div class="drawer-b" id="facetsM"></div>
+    <div class="drawer-f"><button class="btn block" data-close id="seeBtn">Voir les parfums</button></div>
+  </aside>
+</main>
+
+<script src="../data/products.js?v=6"></script>
+<script src="../data/ingredients.js?v=6"></script>
+<script src="../assets/js/app.js?v=6"></script>
+<script>
+(function(){
+  const {P,B,FAM,card,famCount,esc,euro,slugify}=NF;
+  const url=new URL(location.href);
+  const st={fam:new Set(url.searchParams.getAll("famille")), mai:new Set(url.searchParams.getAll("maison")), min:"", max:"", sort:"new"};
+  const items=P.filter(p=>!/carte cadeau/i.test(p.n));
+  const fams=Object.keys(FAM).filter(f=>famCount(f)>0);
+  const brands=[...B].sort((a,b)=>a.name.localeCompare(b.name));
+
+  document.getElementById("famStrip").innerHTML=`<button class="pastille lg" data-fam="" style="--c:var(--ink)"><i></i>Toutes</button>`+fams.map(f=>`<button class="pastille lg" data-fam="${f}" style="--c:${FAM[f].c}"><i></i>${f}</button>`).join("");
+  document.querySelectorAll("#famStrip > *").forEach(e=>e.style.flex="0 0 auto");
+
+  function facetsHTML(sfx){
+    return `
+    <div class="facet"><button type="button">Famille olfactive ${NF.I.chev}</button><div class="opts">${fams.map(f=>`<label class="opt" style="--c:${FAM[f].c}"><input type="checkbox" data-k="fam" value="${f}"><span class="bx"></span><i></i>${f}<small>${famCount(f)}</small></label>`).join("")}</div></div>
+    <div class="facet"><button type="button">Maison ${NF.I.chev}</button><div class="opts">${brands.map(b=>`<label class="opt"><input type="checkbox" data-k="mai" value="${esc(b.name)}"><span class="bx"></span>${esc(b.name)}<small>${items.filter(p=>p.b===b.name).length}</small></label>`).join("")}</div></div>
+    <div class="facet"><button type="button">Prix ${NF.I.chev}</button><div class="range"><input type="number" inputmode="numeric" placeholder="Min €" data-k="min"><span>–</span><input type="number" inputmode="numeric" placeholder="Max €" data-k="max"></div></div>`;
+  }
+  document.getElementById("facets").innerHTML=facetsHTML("d");
+  document.getElementById("facetsM").innerHTML=facetsHTML("m");
+
+  function sync(){
+    document.querySelectorAll('input[data-k="fam"]').forEach(i=>i.checked=st.fam.has(i.value));
+    document.querySelectorAll('input[data-k="mai"]').forEach(i=>i.checked=st.mai.has(i.value));
+    document.querySelectorAll("#famStrip [data-fam]").forEach(b=>{ const on=b.dataset.fam?st.fam.has(b.dataset.fam):!st.fam.size; b.style.borderColor=on?"var(--ink)":""; b.style.color=on?"var(--ink)":""; });
+  }
+  function render(){
+    let r=items.filter(p=>(!st.fam.size||p.fam.some(f=>st.fam.has(f)))&&(!st.mai.size||st.mai.has(p.b))&&(!st.min||p.pr>=+st.min)&&(!st.max||p.pr<=+st.max));
+    if(st.sort==="pa") r.sort((a,b)=>a.pr-b.pr); else if(st.sort==="pd") r.sort((a,b)=>b.pr-a.pr); else if(st.sort==="az") r.sort((a,b)=>a.n.localeCompare(b.n));
+    document.getElementById("grid").innerHTML=r.length?r.map(p=>card(p)).join(""):`<p class="noresult">Aucun parfum ne correspond à cette sélection.</p>`;
+    document.getElementById("count").textContent=r.length+(r.length>1?" parfums":" parfum");
+    document.getElementById("seeBtn").textContent=`Voir les ${r.length} parfums`;
+    const chips=[...st.fam].map(f=>`<button data-rmk="fam" data-v="${f}">${f}</button>`).concat([...st.mai].map(m=>`<button data-rmk="mai" data-v="${esc(m)}">${esc(m)}</button>`));
+    document.getElementById("active").innerHTML=chips.join("")+(chips.length?`<button data-clear style="border-color:transparent;text-decoration:underline">Tout effacer</button>`:"");
+    // Titre dynamique (SEO : une famille = une collection Shopify)
+    const t=document.getElementById("title"), c=document.getElementById("crumb"), intro=document.getElementById("intro");
+    if(st.fam.size===1 && !st.mai.size){ const f=[...st.fam][0]; t.innerHTML=`La famille <span class="it">${f.toLowerCase()}.</span>`; c.textContent=f; document.title=`Parfums famille ${f} — NF Senteurs`; intro.innerHTML=`<span class="pastille lg" style="--c:${FAM[f].c};margin-right:10px;vertical-align:middle"><i></i>${FAM[f].code}</span> ${famCount(f)} créations de la famille ${f.toLowerCase()}, toutes maisons confondues.`; }
+    else { t.innerHTML=`Tous nos <span class="it">parfums.</span>`; c.textContent="Boutique"; }
+    sync();
+    const u=new URL(location.href); u.search=""; st.fam.forEach(f=>u.searchParams.append("famille",f)); st.mai.forEach(m=>u.searchParams.append("maison",m)); history.replaceState(null,"",u);
+  }
+  document.addEventListener("change",e=>{ const i=e.target; if(!i.dataset.k) return;
+    if(i.dataset.k==="fam"||i.dataset.k==="mai"){ i.checked?st[i.dataset.k].add(i.value):st[i.dataset.k].delete(i.value); }
+    render(); });
+  document.addEventListener("input",e=>{ const i=e.target; if(i.dataset.k==="min"||i.dataset.k==="max"){ st[i.dataset.k]=i.value; document.querySelectorAll(`[data-k="${i.dataset.k}"]`).forEach(x=>{ if(x!==i) x.value=i.value; }); render(); } });
+  document.getElementById("sort").addEventListener("change",e=>{ st.sort=e.target.value; render(); });
+  document.addEventListener("click",e=>{
+    const f=e.target.closest(".facet > button"); if(f){ f.parentElement.classList.toggle("closed"); return; }
+    const s=e.target.closest("#famStrip [data-fam]"); if(s){ st.fam.clear(); if(s.dataset.fam) st.fam.add(s.dataset.fam); render(); window.scrollTo({top:document.querySelector(".coll").offsetTop-120,behavior:"smooth"}); return; }
+    const r=e.target.closest("[data-rmk]"); if(r){ st[r.dataset.rmk].delete(r.dataset.v); render(); return; }
+    if(e.target.closest("[data-clear]")){ st.fam.clear(); st.mai.clear(); render(); }
+  });
+  NF.mount("shop");
+  document.getElementById("fdrawer").querySelector("[data-close]").innerHTML=NF.I.x;
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+/* ==========================================================================
+   NF SENTEURS — Direction B « Les Arches »
+   Lumineuse, architecturale : l'arche des niches de la boutique comme signature
+   ========================================================================== */
+:root{
+  --ink:#2a1f18;
+  --ink-2:#3a2d24;
+  --ink-soft:#6b5a4d;
+  --mute:#9a8a7c;
+  --line:#e9e1d6;
+  --line-2:#dccfbf;
+  --ivory:#f3ece2;
+  --ivory-2:#ebe1d3;
+  --paper:#fdfbf8;
+  --white:#ffffff;
+  --gold:#9c6b3f;
+  --gold-2:#c79a68;
+  --gold-soft:#efe2d0;
+  --onyx:#2a1f18;
+  --f-display:"Marcellus", Georgia, serif;
+  --f-serif:"Cormorant Garamond", Georgia, serif;
+  --f-sans:"DM Sans", system-ui, sans-serif;
+  --arch:999px 999px 0 0;
+}
+body{background:var(--paper);font-size:15px}
+.it{font-family:var(--f-serif);font-style:italic;font-weight:500;letter-spacing:0}
+.h-display{letter-spacing:.005em;line-height:1.05}
+.h-xl{font-size:clamp(44px,5.6vw,84px)}
+.h-l{font-size:clamp(32px,3.6vw,52px)}
+.lead{font-family:var(--f-sans);font-size:16.5px;line-height:1.75}
+.eyebrow{letter-spacing:.3em;font-weight:500;color:var(--gold)}
+
+/* Boutons arrondis (pilule) — contraste avec la v1 très architecturée */
+.btn{border-radius:999px;height:52px;padding:0 32px;font-weight:600;letter-spacing:.18em}
+.btn.ghost{border-color:var(--line-2)}
+.link-u{font-weight:600}
+
+/* Topbar claire */
+.topbar{background:var(--ivory);color:var(--ink-soft);border-bottom:1px solid var(--line)}
+.topbar .ticker span::after{background:var(--gold-2)}
+
+/* Header : logo à gauche, menu centré, outils à droite — toujours clair */
+.hdr{background:var(--paper)}
+.hdr-in{grid-template-columns:auto 1fr auto}
+.hdr .logo{order:-1;justify-content:flex-start}
+.hdr-in > div:first-of-type{justify-content:center}
+.hdr .logo img{height:76px}
+.hdr.scrolled .logo img{height:56px}
+.nav a.top{font-size:11.5px;letter-spacing:.16em;font-weight:500}
+.nav a.top::after{height:2px;border-radius:2px;background:var(--gold-2)}
+.cart-count{background:var(--ink)}
+.mega{border-radius:0 0 28px 28px}
+.mega-brands a,.mgrid a{border-radius:18px}
+.mega-feat{border-radius:var(--arch);overflow:hidden}
+
+/* Pastille : version douce, fond teinté */
+.pastille{border:0;background:color-mix(in srgb,var(--c,#999) 14%,#fff);color:var(--ink-2);font-weight:500;letter-spacing:.06em}
+.pastille i{box-shadow:none}
+
+/* ---------- Hero split avec arche ---------- */
+.h2-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;padding:clamp(40px,5vw,70px) clamp(20px,3.2vw,60px) clamp(50px,6vw,90px);max-width:1600px;margin:0 auto}
+.h2-hero .eyebrow{display:inline-flex;gap:12px;align-items:center}
+.h2-hero .eyebrow::before{content:"";width:36px;height:1px;background:var(--gold)}
+.h2-hero h1{margin:26px 0 26px}
+.h2-hero h1 .it{color:var(--gold);font-size:1.08em}
+.h2-hero p.lead{max-width:500px;margin:0 0 34px}
+.h2-quick{margin-top:46px;padding-top:28px;border-top:1px solid var(--line)}
+.h2-quick .label{color:var(--mute);display:block;margin-bottom:16px;font-weight:500}
+.h2-quick .pastilles{gap:8px}
+.h2-quick .pastille{height:36px;padding:0 16px 0 6px;font-size:11px}
+.h2-quick .pastille img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.archwrap{position:relative;justify-self:center;width:min(100%,560px)}
+.arch{aspect-ratio:4/5.3;border-radius:var(--arch);overflow:hidden;background:#1d1611;position:relative}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:65% 50%}
+.arch::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.35);border-radius:var(--arch);pointer-events:none}
+.archwrap .float{position:absolute;left:-46px;bottom:48px;background:var(--paper);border-radius:22px;padding:14px 20px 14px 14px;display:flex;gap:14px;align-items:center;box-shadow:0 30px 60px -30px rgba(42,31,24,.45);max-width:290px}
+.archwrap .float img{width:58px;height:70px;object-fit:contain;background:#fff;border-radius:12px}
+.archwrap .float b{display:block;font-family:var(--f-display);font-weight:400;font-size:18px;line-height:1.1}
+.archwrap .float small{color:var(--mute);font-size:12px}
+.archwrap .seal{position:absolute;right:-26px;top:40px;width:104px;height:104px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 20px 40px -24px rgba(42,31,24,.5)}
+.archwrap .seal img{width:70%}
+
+/* ---------- Familles en arches ---------- */
+.arches{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:26px 18px}
+.archcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.archcard .a{width:100%;aspect-ratio:3/4.2;border-radius:var(--arch);overflow:hidden;position:relative;background:var(--ivory-2)}
+.archcard .a img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.archcard .a::after{content:"";position:absolute;inset:0;border-radius:var(--arch);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.archcard:hover .a img{transform:scale(1.06)}
+.archcard b{font-family:var(--f-display);font-weight:400;font-size:20px;line-height:1}
+.archcard small{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--mute);letter-spacing:.08em}
+.archcard small i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+
+/* ---------- Cartes produit : tuile sable, sans bordure ---------- */
+.card .frame{background:#f6f1ea;border:0;border-radius:22px}
+.card .frame img{inset:10%;width:80%;height:80%;mix-blend-mode:multiply}
+.card .tag{border-radius:999px;border:0;background:var(--paper)}
+.card .tag.dark{background:var(--ink)}
+.card .quick{border-radius:999px;left:16px;right:16px;bottom:16px}
+.card .meta{align-items:center;text-align:center;padding-top:18px}
+.card .brand{color:var(--gold);font-weight:600}
+.card .name{font-family:var(--f-display);font-size:20px}
+.card .row{flex-direction:column;align-items:center;gap:8px}
+.card .price{font-weight:500}
+.grid{gap:50px 26px}
+
+/* Sections */
+.sec-h .h-display{margin-top:12px}
+.bg-ivory{background:var(--ivory)}
+.h2-band{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--ivory)}
+.h2-band .media{min-height:620px;position:relative;overflow:hidden}
+.h2-band .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h2-band .copy{padding:clamp(50px,7vw,110px);display:flex;flex-direction:column;justify-content:center}
+.h2-band .copy p{color:var(--ink-soft);max-width:480px;margin:22px 0 34px}
+.steps{display:grid;gap:0;margin:8px 0 36px;border-top:1px solid var(--line-2)}
+.steps div{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:18px 0;border-bottom:1px solid var(--line-2)}
+.steps b{font-family:var(--f-display);font-weight:400;font-size:26px;color:var(--gold);line-height:1}
+.steps span{font-size:14.5px;color:var(--ink-soft)}
+.steps span strong{display:block;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:2px}
+
+/* Maisons : défilement de logos */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}
+.marquee .tr{display:flex;width:max-content;animation:tick 55s linear infinite}
+.marquee:hover .tr{animation-play-state:paused}
+.marquee a{width:210px;height:150px;display:grid;place-items:center;padding:34px;border-right:1px solid var(--line)}
+.marquee img{max-height:72px;max-width:130px;object-fit:contain}
+
+/* Duo offrir */
+.duo a{border-radius:28px}
+.duo .gc{border-radius:28px}
+
+/* Footer clair */
+.ftr{background:var(--ivory);color:var(--ink-soft)}
+.ftr-top{border-color:var(--line-2)}
+.ftr-top img{filter:none}
+.ftr h5{color:var(--ink)}
+.ftr ul a:hover{color:var(--gold)}
+.ftr-top p{color:var(--ink-soft)}
+.ftr-bot{color:var(--mute)}
+.ftr-bot .pay span{border-color:var(--line-2);color:var(--ink-soft);border-radius:6px}
+.ftr-wordmark{color:rgba(42,31,24,.05)}
+section.sec.tight.bg-ivory[style*="border-top"]{background:var(--paper)!important}
+
+/* ---------- Fiche produit ---------- */
+.stage{border:0;border-radius:var(--arch);background:#f6f1ea}
+.stage img{mix-blend-mode:multiply}
+.stage .badge{border-radius:999px;border:0;left:50%;transform:translateX(-50%);top:26px}
+.thumbs button{border-radius:14px;border:0;background:#f6f1ea}
+.buy h1{font-family:var(--f-display)}
+.buy .pr b{font-family:var(--f-display)}
+.sizes button{border-radius:16px}
+.atc .qty,.atc .w{border-radius:999px}
+.reas{border-radius:18px;overflow:hidden}
+.keynotes img{box-shadow:none;border-radius:var(--arch);width:60px;height:72px}
+#pyramide{background:var(--paper)!important}
+.pyr-cols{border-top:0;gap:18px}
+.tier,.tier + .tier{background:var(--ivory);border-radius:28px;padding:30px 24px 26px;border-left:0}
+.tier .rn{font-size:15px;letter-spacing:.3em;font-family:var(--f-sans);font-weight:600;margin-bottom:14px}
+.tier .note .ph{border-radius:var(--arch);width:78px;height:96px;box-shadow:none}
+.evap div{border-radius:3px}
+.chips span{border-radius:999px;border:0;background:var(--ivory)}
+.story{border:0;border-radius:28px;overflow:hidden;background:var(--ivory)}
+.story .lg{border-right:0;background:var(--white)}
+.sticky-atc .btn{height:46px}
+
+/* Collection */
+.facets .opt .bx{border-radius:5px}
+.range input{border-radius:12px}
+.active-f button{border-radius:999px}
+.house{border:0;border-radius:24px;overflow:hidden;background:#fff}
+.house .strip{background:#f6f1ea}
+.mhero .lg{background:var(--white)}
+.amounts button{border-radius:16px}
+.field input,.field textarea{border-radius:14px}
+.gcstage{border-radius:var(--arch)}
+
+@media (max-width:1180px){
+  .arches{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:980px){
+  .h2-hero,.h2-band{grid-template-columns:minmax(0,1fr)}
+  .archwrap{width:min(100%,440px)}
+  .archwrap .float{left:8px;bottom:18px}
+  .archwrap .seal{right:6px;top:12px;width:80px;height:80px}
+  .hdr .logo img{height:52px}
+  .hdr-in{grid-template-columns:auto 1fr auto}
+  .hdr .logo{order:0;justify-content:center}
+}
+@media (max-width:680px){
+  .arches{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px}
+  .archcard b{font-size:15px}
+  .marquee a{width:150px;height:110px;padding:24px}
+  .card .name{font-size:17px}
+  .h2-band .media{min-height:360px}
+}
