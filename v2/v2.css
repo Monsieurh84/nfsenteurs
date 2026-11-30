@@ -193,3 +193,6 @@ section.sec.tight.bg-ivory[style*="border-top"]{background:var(--paper)!importan
   .card .name{font-size:17px}
   .h2-band .media{min-height:360px}
 }
+.card .media{border-radius:22px}
+.card .quick{transform:translateY(calc(100% + 30px))}
+.card:hover .quick{transform:none}
