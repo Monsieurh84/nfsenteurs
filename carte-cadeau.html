@@ -6,15 +6,15 @@
 <title>Carte cadeau — NF Senteurs</title>
 <meta name="description" content="Offrez la carte cadeau NF Senteurs, de 100 à 500 €, à utiliser sur toute la sélection de parfums de niche.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=11">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=12">
 <link rel="icon" href="https://nfsenteurs.com/wp-content/uploads/2021/12/LOGO-NF-SENTEURS-PDF-SANS-FOND-.pdf-1.png">
 </head>
 <body>
 <main id="main">
   <div class="wrap" style="padding-top:28px"><nav class="crumbs"><a href="index.html">Accueil</a><span>/</span><span style="opacity:1">Carte cadeau</span></nav></div>
   <section class="wrap gcp">
-    <div><div class="gcstage"><div class="giftcard"><img src="https://nfsenteurs.com/wp-content/uploads/2021/12/LOGO-NF-SENTEURS-PDF-SANS-FOND-.pdf-1.png" alt=""><span>CARTE CADEAU</span><em id="gcAmt">100 €</em></div></div></div>
+    <div><div class="gcstage"><div class="giftcard"><span class="gc-corner"></span><span class="gc-amt"><small>Carte cadeau</small><b id="gcAmt">100 €</b></span><span class="gc-logo"></span><span class="gc-tag"><i>On oublie un Visage,</i><em>Pas une Odeur</em><s>✦</s></span><span class="gc-line"></span></div></div></div>
     <div class="buy">
       <span class="eyebrow">Offrir</span>
       <h1>La carte <span class="it">cadeau.</span></h1>
@@ -30,15 +30,15 @@
     </div>
   </section>
 </main>
-<script src="data/products.js?v=11"></script>
-<script src="data/ingredients.js?v=11"></script>
-<script src="assets/js/app.js?v=11"></script>
+<script src="data/products.js?v=12"></script>
+<script src="data/ingredients.js?v=12"></script>
+<script src="assets/js/app.js?v=12"></script>
 <script>
 (function(){
   const a=[];for(let v=100;v<=500;v+=50)a.push(v);
   const box=document.getElementById("amts");
   box.innerHTML=a.map((v,i)=>`<button class="${i?"":"on"}" data-v="${v}">${v} €</button>`).join("");
-  box.addEventListener("click",e=>{ const b=e.target.closest("[data-v]"); if(!b) return; box.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); ["gcAmt","lbl","btnAmt"].forEach(id=>document.getElementById(id).textContent=b.dataset.v+" €"); });
+  box.addEventListener("click",e=>{ const b=e.target.closest("[data-v]"); if(!b) return; box.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); ["lbl","btnAmt"].forEach(id=>document.getElementById(id).textContent=b.dataset.v+" €"); const g=document.getElementById("gcAmt"); g.classList.add("chg"); setTimeout(()=>{ g.textContent=b.dataset.v+" €"; g.classList.remove("chg"); },220); });
   NF.mount("gift");
 })();
 </script>

@@ -240,6 +240,32 @@ body.has-hero .hdr{margin-bottom:-100px}
 .card .pastilles{justify-content:center}
 @media (max-width:680px){.card .row{flex-direction:column-reverse}}
 
+
+/* ---------- Carte cadeau (d'après la carte de visite NF Senteurs) ---------- */
+.giftcard{container-type:inline-size;position:relative;width:min(380px,74%);aspect-ratio:1.586;border-radius:14px;overflow:hidden;
+  background:radial-gradient(120% 90% at 70% 0%,rgba(255,255,255,.10),transparent 55%),linear-gradient(170deg,#58585a 0%,#2b2b2d 38%,#0e0e0f 72%,#050505 100%);
+  box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.12);transform:rotate(-6deg);transition:transform 1s var(--ease)}
+.duo a:hover .giftcard{transform:rotate(-2deg) translateY(-8px)}
+.giftcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.13) 48%,transparent 60%);background-size:250% 100%;animation:gcSheen 6s ease-in-out infinite;pointer-events:none}
+@keyframes gcSheen{0%,55%{background-position:120% 0}100%{background-position:-60% 0}}
+.gc-corner{position:absolute;left:0;top:0;width:52%;height:36%;clip-path:polygon(0 0,100% 0,62% 18%,0 92%);
+  background:radial-gradient(60% 80% at 30% 40%,rgba(120,70,20,.55),transparent 60%),radial-gradient(40% 50% at 75% 20%,rgba(255,240,190,.7),transparent 70%),linear-gradient(120deg,#a8742a 0%,#f2cf7a 28%,#c48f3a 46%,#f8e1a0 62%,#b07c2e 82%,#e9c06a 100%)}
+.gc-logo{position:absolute;left:50%;top:7%;width:31cqw;aspect-ratio:1;transform:translateX(-50%);
+  -webkit-mask:url("https://nfsenteurs.com/wp-content/uploads/2021/12/LOGO-NF-SENTEURS-PDF-SANS-FOND-.pdf-1.png") center/contain no-repeat;mask:url("https://nfsenteurs.com/wp-content/uploads/2021/12/LOGO-NF-SENTEURS-PDF-SANS-FOND-.pdf-1.png") center/contain no-repeat;
+  background:linear-gradient(120deg,#8a611f 0%,#e9c26a 25%,#fff1c2 38%,#c8963f 52%,#f6d98c 68%,#9a6c25 100%);background-size:220% 220%;animation:gcFoil 5s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px rgba(240,200,110,.25))}
+@keyframes gcFoil{to{background-position:100% 100%}}
+.gc-amt{position:absolute;top:6.5%;right:6%;text-align:right;line-height:1;z-index:2}
+.gc-amt small{display:block;font-family:var(--f-sans);font-size:2.3cqw;letter-spacing:.3em;text-transform:uppercase;color:#bfb6a6;font-weight:600;margin-bottom:1.6cqw}
+.gc-amt b{display:block;font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:10.5cqw;letter-spacing:-.01em;
+  background:linear-gradient(120deg,#b8863a,#fbe6a8 40%,#c99a48 60%,#f3d48a);-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .25s,transform .35s var(--ease)}
+.gc-amt b.chg{opacity:0;transform:translateY(-6px)}
+.gc-tag{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-family:"Great Vibes",cursive;line-height:1}
+.gc-tag i{display:block;font-style:normal;color:#f4efe6;font-size:6.6cqw}
+.gc-tag em{display:inline-block;font-style:normal;font-size:8.4cqw;margin-top:.6cqw;background:linear-gradient(120deg,#c08e3c,#fbe3a0 45%,#d0a04e 70%,#f6d892);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gc-tag s{text-decoration:none;font-family:var(--f-sans);font-size:3cqw;color:#f6dc98;margin-left:1cqw;vertical-align:super;display:inline-block;animation:gcTw 2.4s ease-in-out infinite}
+@keyframes gcTw{50%{opacity:.35;transform:scale(.7)}}
+.gc-line{position:absolute;left:0;right:0;bottom:10.5%;height:max(1px,.5cqw);background:linear-gradient(90deg,#c99a48 0%,#f3d48a 20%,rgba(201,154,72,0) 34%,rgba(201,154,72,0) 66%,#f3d48a 82%,#b8863a 100%)}
+
 /* ---------- Carousel ---------- */
 .rail{position:relative}
 .rail-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;scroll-behavior:smooth}
@@ -329,11 +355,7 @@ body.has-hero .hdr{margin-bottom:-100px}
 .duo .in{position:relative;z-index:2}
 .duo .in .h-display{margin:12px 0 20px}
 .duo .gc{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 20%,#3a2b1f,#120d0a)}
-.giftcard{width:min(360px,70%);aspect-ratio:1.586;border-radius:14px;background:linear-gradient(135deg,#2a2019,#120d0a 60%,#2b2118);border:1px solid rgba(201,163,107,.45);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);position:relative;transform:rotate(-6deg);transition:transform 1s var(--ease)}
 .duo a:hover .giftcard{transform:rotate(-2deg) translateY(-8px)}
-.giftcard img,.duo a .giftcard img{position:absolute;inset:auto;top:50%;left:50%;width:30%;height:auto;object-fit:contain;transform:translate(-50%,-58%);filter:invert(.78) sepia(.6) saturate(1.4) hue-rotate(-8deg)}
-.giftcard span{position:absolute;bottom:16px;left:20px;font-size:9px;letter-spacing:.26em;color:var(--gold-2);font-weight:700}
-.giftcard em{position:absolute;bottom:12px;right:20px;font-family:var(--f-display);font-style:normal;color:var(--gold-2);font-size:24px}
 
 /* Promesses */
 .promises{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
@@ -520,7 +542,7 @@ body.has-hero .hdr{margin-bottom:-100px}
 /* ---------- Gift card ---------- */
 .gcp{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,96px);padding-top:50px;padding-bottom:120px}
 .gcstage{aspect-ratio:1;background:radial-gradient(120% 90% at 30% 20%,#3a2b1f,#120d0a);display:grid;place-items:center;position:sticky;top:calc(var(--hdr) + 24px)}
-.gcstage .giftcard{width:66%;transform:rotate(-5deg)}
+.gcstage .giftcard{width:78%;transform:rotate(-4deg)}
 .amounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .amounts button{height:64px;border:1px solid var(--line-2);background:var(--white);font-family:var(--f-display);font-size:24px;transition:.25s}
 .amounts button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
