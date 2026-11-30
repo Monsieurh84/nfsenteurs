@@ -123,7 +123,7 @@
   document.getElementById("fams").innerHTML=fams.map(f=>{ const d=FAM[f];
     const ex=P.filter(p=>p.fam[0]===f).slice(0,1)[0]||P.find(p=>p.fam.includes(f));
     return `<a class="swatch${d.light?" light":""}" href="boutique.html?famille=${encodeURIComponent(f)}" style="--c:${d.c}">
-      <div class="chip"><span class="dot"></span><span class="count num">${famCount(f)}</span><div class="tint"></div><span class="code">${d.code}</span><span class="nm">${f}</span></div>
+      <div class="chip">${ex?`<img class="btl" src="${ex.img[0]}" alt="" loading="lazy">`:""}<span class="dot"></span><span class="count num">${famCount(f)}</span><div class="tint"></div><span class="code">${d.code}</span><span class="nm">${f}</span></div>
       <div class="lbl"><span>${ex?esc(ex.n):""}</span><b style="font-size:10px;letter-spacing:.2em">→</b></div></a>`; }).join("");
 
   // Nouveautés (ordre du catalogue = derniers ajouts)
@@ -139,7 +139,7 @@
   document.getElementById("best").innerHTML=best.map(p=>card(p)).join("");
 
   // Mur des maisons
-  document.getElementById("wall").innerHTML=[...B].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>`<a href="maison.html?m=${b.slug}" title="${esc(b.name)}"><img src="${b.logo}" alt="${esc(b.name)}" loading="lazy"><span class="c">${P.filter(p=>p.b===b.name).length} créations</span></a>`).join("");
+  document.getElementById("wall").innerHTML=[...B].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>`<a href="maison.html?m=${b.slug}" title="${esc(b.name)}"><img src="${b.logo}" alt="${esc(b.name)}" loading="lazy"><span class="c">${P.filter(p=>p.b===b.name).length} créations</span></a>`).join("")+`<a class="all" href="maisons.html"><span>Découvrir</span><b>Toutes<br>nos maisons</b><span>→</span></a>`;
 
   // Coffret
   const cof=P.find(p=>/coffret/i.test(p.n));

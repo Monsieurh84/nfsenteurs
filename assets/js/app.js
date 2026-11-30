@@ -60,13 +60,15 @@ function card(p,opts={}){
   const wish = store.get("wish",[]).includes(p.s);
   const isNew = opts.newSet && opts.newSet.has(p.s);
   return `<article class="card">
-    <a class="frame${alt?" has-alt":""}" href="produit.html?p=${p.s}" aria-label="${esc(p.n)} – ${esc(p.b)}">
-      ${isNew?'<span class="tag dark">Nouveauté</span>':""}
-      <img class="main" src="${p.img[0]}" alt="${esc(p.n)} – ${esc(p.b)}" loading="lazy" decoding="async">
-      ${alt?`<img class="alt" src="${alt}" alt="" loading="lazy" decoding="async">`:""}
-    </a>
-    <button class="wish${wish?" on":""}" data-wish="${p.s}" aria-label="Ajouter à mes envies">${I.heart}</button>
-    <button class="quick" data-add="${p.s}">Ajouter au panier</button>
+    <div class="media">
+      <a class="frame${alt?" has-alt":""}" href="produit.html?p=${p.s}" aria-label="${esc(p.n)} – ${esc(p.b)}">
+        ${isNew?'<span class="tag dark">Nouveauté</span>':""}
+        <img class="main" src="${p.img[0]}" alt="${esc(p.n)} – ${esc(p.b)}" loading="lazy" decoding="async">
+        ${alt?`<img class="alt" src="${alt}" alt="" loading="lazy" decoding="async">`:""}
+      </a>
+      <button class="wish${wish?" on":""}" data-wish="${p.s}" aria-label="Ajouter à mes envies">${I.heart}</button>
+      <button class="quick" data-add="${p.s}">Ajouter au panier</button>
+    </div>
     <div class="meta">
       <a class="brand" href="maison.html?m=${slugify(p.b)}">${esc(p.b)}</a>
       <h3 class="name"><a href="produit.html?p=${p.s}">${esc(p.n)}</a></h3>
